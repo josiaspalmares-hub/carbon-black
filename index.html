@@ -66,7 +66,7 @@ nav .logo{font-size:17px;margin-right:2vw;white-space:nowrap}
 .links a span{display:block;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .links a span:after{content:attr(data-t);position:absolute;left:0;top:100%}
 .links a:hover span{transform:translateY(-100%)}
-.pill{background:var(--ink);color:var(--cream);padding:11px 22px;border-radius:99px;font-size:12px;font-weight:600;letter-spacing:.06em;display:inline-flex;gap:8px;align-items:center}
+.pill{white-space:nowrap;background:var(--ink);color:var(--cream);padding:11px 22px;border-radius:99px;font-size:12px;font-weight:600;letter-spacing:.06em;display:inline-flex;gap:8px;align-items:center}
 .pill i{font-style:normal;background:var(--ember);color:#fff;border-radius:99px;min-width:20px;height:20px;display:grid;place-items:center;font-size:11px;transition:transform .3s}
 .pill i.pop{transform:scale(1.5)}
 
@@ -165,6 +165,10 @@ h2 em,h1 em{font-style:italic;text-transform:none;color:var(--ember)}
 .origins .stage{display:block;padding:0}
 .origins .head{position:absolute;left:4vw;top:11vh;z-index:2;max-width:34vw}
 .origins .head h2{font-size:clamp(56px,6.5vw,110px)}
+.origins .intro{position:absolute;right:4vw;top:13vh;z-index:2;max-width:min(30vw,400px);color:#d8c9b8;font-size:15px;line-height:1.7}
+.origins .intro b{color:var(--cream);font-weight:600}
+.origins .intro ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px;padding-top:18px;border-top:1px solid #ece4d633;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#bfae9c}
+.origins .intro li b{display:block;font-family:Fraunces,serif;font-size:30px;letter-spacing:0;text-transform:none;line-height:1.1;margin-bottom:4px}
 .origins .head p{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#c9b8a6;margin-top:14px}
 .track{position:absolute;left:0;top:50%;display:flex;gap:3vw;padding-left:40vw;transform:translateY(-30%);will-change:transform}
 .ocard{flex:none;width:min(24vw,360px,44vh);aspect-ratio:3/4;border-radius:22px;position:relative;overflow:hidden;padding:30px;display:flex;flex-direction:column;justify-content:flex-end;transform-style:preserve-3d;transition:transform .2s}
@@ -337,7 +341,8 @@ footer{background:linear-gradient(#151312f0,#151312e6),url(img/footer-brasas.jpg
 .fade{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
 .fade.in{opacity:1;transform:none}
 
-@media(max-width:860px){.links{display:none}.c1 .stage,.c3 .stage,.builder,.ftop{grid-template-columns:1fr}.copy,.timer{display:none}.c3 h2{grid-column:1}.stats{grid-template-columns:1fr 1fr}.ocard{width:min(60vw,40vh)}.ocard h3{font-size:30px}.track{padding-left:8vw}.origins .head{top:9vh;max-width:80vw}.track{transform:translateY(-22%)}.mrow{grid-template-columns:30px 64px 1fr 70px 50px}.mrow .d{display:none}.mrow .th{width:52px;height:52px}.giant{font-size:10.2vw}
+@media(max-width:1100px){.links{display:none}}
+@media(max-width:860px){.origins .intro{display:none}.links{display:none}.c1 .stage,.c3 .stage,.builder,.ftop{grid-template-columns:1fr}.copy,.timer{display:none}.c3 h2{grid-column:1}.stats{grid-template-columns:1fr 1fr}.ocard{width:min(60vw,40vh)}.ocard h3{font-size:30px}.track{padding-left:8vw}.origins .head{top:9vh;max-width:80vw}.track{transform:translateY(-22%)}.mrow{grid-template-columns:30px 64px 1fr 70px 50px}.mrow .d{display:none}.mrow .th{width:52px;height:52px}.giant{font-size:10.2vw}
   .c3 .media{align-items:start;justify-items:center}.c3 .media video{width:100%;height:46%;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
   .c3 .stage{align-items:end;padding-bottom:12vh}.c3 h2{font-size:17vw}
   .fbot{padding-right:64px;flex-direction:column;gap:6px}}
@@ -412,6 +417,7 @@ footer{background:linear-gradient(#151312f0,#151312e6),url(img/footer-brasas.jpg
 <section class="origins" id="origins">
   <div class="stage">
     <div class="head"><h2 class="split">Tres<br><em>cortes</em></h2><p>Recorre la parrilla con la vista →</p></div>
+    <div class="intro"><p>Cada corte llega de una tierra distinta y se cocina como allá: <b>espeto en Brasil</b>, <b>tira lenta en Argentina</b> y <b>madurado en seco en Uruguay</b>.</p><ul><li><b>21</b> días de maduración</li><li><b>3</b> cortes de la casa</li><li><b>100%</b> brasa de leña</li></ul></div>
     <div class="track" id="track">
       <article class="ocard" data-tilt><div class="bg" style="background-image:url(img/corte-picanha.jpg)"></div><span class="idx">01</span><h3>Picanha,<br>Brasil</h3><div class="alt">Al espeto · 400 g</div><div class="notes"><span>Grasa dorada</span><span>Sal gruesa</span><span>Jugosa</span></div></article>
       <article class="ocard" data-tilt><div class="bg" style="background-image:url(img/corte-tira.jpg)"></div><span class="idx">02</span><h3>Asado de tira,<br>Argentina</h3><div class="alt">Fuego lento · 3 h</div><div class="notes"><span>Ahumado</span><span>Con hueso</span><span>Tierno</span></div></article>
