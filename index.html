@@ -38,9 +38,9 @@ button{font:inherit;cursor:none;border:0;background:none;color:inherit}
 .cur .dot{position:absolute;width:8px;height:8px;margin:-4px;border-radius:50%;background:#f1e9dc}
 .cur .ring{position:absolute;width:44px;height:44px;margin:-22px;border-radius:50%;border:1px solid #f1e9dc;transition:width .35s,height .35s,margin .35s,background .35s}
 .cur .lab{position:absolute;transform:translate(-50%,-50%);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#2a1d15;opacity:0;transition:opacity .25s;white-space:nowrap;font-weight:600}
-.cur.big .ring{width:96px;height:96px;margin:-48px;background:#f1e9dc}
+.cur .ring,.cur .lab{display:none}
 .cur.big .lab{opacity:1}
-.cur.link .ring{width:64px;height:64px;margin:-32px}
+.cur .dot{transition:width .25s,height .25s,margin .25s}.cur.link .dot{width:16px;height:16px;margin:-8px}
 @media(hover:none){.cur{display:none}body,a,button{cursor:auto}}
 
 /* Pantalla de carga */
@@ -138,7 +138,7 @@ h2 em,h1 em{font-style:italic;text-transform:none;color:var(--ember)}
 .stat:hover:after{transform:none}
 
 /* Galería */
-.gallery{position:relative;min-height:150vh;padding:18vh 4vw;overflow:hidden}
+.gallery{position:relative;min-height:196vh;padding:18vh 4vw;overflow:hidden}
 .gtext{position:relative;z-index:3;max-width:520px}
 .gtext h2{font-size:clamp(60px,7.5vw,128px);margin:14px 0 26px}
 .glead{color:var(--muted);line-height:1.7;max-width:400px}
@@ -149,7 +149,14 @@ h2 em,h1 em{font-style:italic;text-transform:none;color:var(--ember)}
 .g1{right:28vw;top:16vh;width:22vw;aspect-ratio:3/4}
 .g2{right:4vw;top:40vh;width:24vw;aspect-ratio:4/5}
 .g3{right:20vw;top:92vh;width:18vw;aspect-ratio:1}
-@media(max-width:860px){.gallery{min-height:auto;padding:12vh 5vw;display:grid;grid-template-columns:1fr 1fr;gap:14px}.gtext{grid-column:1/-1;margin-bottom:20px}.gimg{position:relative;inset:auto!important;width:100%!important;margin:0;aspect-ratio:3/4!important}.g3{grid-column:1/-1;aspect-ratio:16/9!important}}
+.g4{left:30vw;top:80vh;width:17vw;aspect-ratio:4/5}
+.g5{right:3vw;top:128vh;width:18vw;aspect-ratio:4/3}
+.gproc{position:absolute;left:4vw;top:125vh;z-index:3;max-width:360px;display:grid;gap:22px;margin:0;padding:0;list-style:none}
+.gproc li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;border-top:1px solid #2a1d1533;padding-top:16px}
+.gproc b{font-family:'DM Serif Display';font-weight:400;font-size:30px;line-height:1;color:var(--caramel)}
+.gproc h4{font-family:'DM Serif Display';font-weight:400;font-size:22px;margin-bottom:4px}
+.gproc p{font-size:13px;line-height:1.6;color:var(--muted)}
+@media(max-width:860px){.gallery{min-height:auto;padding:12vh 5vw;display:grid;grid-template-columns:1fr 1fr;gap:14px}.gtext{grid-column:1/-1;margin-bottom:20px}.gimg{position:relative;inset:auto!important;width:100%!important;margin:0;aspect-ratio:3/4!important}.g3{grid-column:1/-1;aspect-ratio:16/9!important}.gproc{position:static;grid-column:1/-1;max-width:none;margin-top:10px}}
 /* Orígenes en horizontal */
 .origins{position:relative;height:340vh;background:var(--ink);color:var(--cream)}
 .origins .stage{display:block;padding:0}
@@ -301,9 +308,6 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.3)}
 .mrow .p{font-family:'DM Serif Display';font-size:26px;text-align:right}
 .add{width:44px;height:44px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;justify-self:end;font-size:20px;transition:transform .3s,background .3s}
 .add:hover{transform:rotate(90deg);background:var(--ember);border-color:var(--ember);color:#fff}
-.preview{position:fixed;left:0;top:0;width:300px;height:380px;border-radius:16px;overflow:hidden;pointer-events:none;z-index:70;opacity:0;transform:translate(-50%,-50%) scale(.6) rotate(-6deg);transition:opacity .35s,transform .5s cubic-bezier(.2,.8,.2,1)}
-.preview.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-3deg)}
-.preview video{width:100%;height:100%;object-fit:cover}
 
 /* Pie */
 footer{background:linear-gradient(#2a1d15f0,#2a1d15e6),url(img/footer-brasas.jpg) center/cover;color:var(--cream);padding:12vh 4vw 4vh;position:relative;overflow:hidden}
@@ -343,7 +347,6 @@ footer{background:linear-gradient(#2a1d15f0,#2a1d15e6),url(img/footer-brasas.jpg
 <div class="loader" id="loader"><div class="w"><div class="logo">Carbon</div><div class="num" id="lnum">00</div><div class="bar"><i id="lbar"></i></div></div></div>
 <div class="grain"></div>
 <div class="cur" id="cur"><div class="ring"></div><div class="dot"></div><div class="lab" id="clab">Arrastra</div></div>
-<div class="preview" id="preview"><video muted loop playsinline></video></div>
 <div class="toast" id="toast">Agregado a tu pedido</div>
 
 <nav id="nav"><a class="logo" href="#c1" data-mag>Carbon<small>Black</small></a>
@@ -352,7 +355,7 @@ footer{background:linear-gradient(#2a1d15f0,#2a1d15e6),url(img/footer-brasas.jpg
 
 <section class="chapter c1" id="c1">
   <div class="stage">
-    <div class="media"><canvas id="bean" data-cursor="Sopla"></canvas></div>
+    <div class="media"><canvas id="bean"></canvas></div>
     <div class="llamarada" id="llamarada" aria-hidden="true"></div>
     <h1 class="split">Enciende<br>las<br>brasas</h1>
     <div class="copy fade">
@@ -397,6 +400,9 @@ footer{background:linear-gradient(#2a1d15f0,#2a1d15e6),url(img/footer-brasas.jpg
   <figure class="gimg g1" data-par="-.18"><img src="img/humo.jpg" alt=""><figcaption>Fuego lento · 40 min</figcaption></figure>
   <figure class="gimg g2" data-par=".12"><img src="img/parrillero.jpg" alt=""><figcaption>Nuestro parrillero, Andrés</figcaption></figure>
   <figure class="gimg g3" data-par="-.3"><img src="img/corte-chimichurri.jpg" alt=""><figcaption>Chimichurri de la casa</figcaption></figure>
+  <figure class="gimg g4" data-par=".05"><img src="img/lena.jpg" alt="" loading="lazy"><figcaption>Brasa de leña</figcaption></figure>
+  <figure class="gimg g5" data-par="-.05"><img src="img/parrilla-llena.jpg" alt="" loading="lazy"><figcaption>La parrilla, llena</figcaption></figure>
+  <ol class="gproc"><li><b>01</b><div><h4>Maduramos</h4><p>21 días en cámara para que la carne gane sabor y ternura.</p></div></li><li><b>02</b><div><h4>Salamos y encendemos</h4><p>Sal gruesa, leña y paciencia. El fuego lo decide Andrés, no un temporizador.</p></div></li><li><b>03</b><div><h4>Reposamos y servimos</h4><p>Unos minutos fuera de la brasa para que los jugos se queden en el corte.</p></div></li></ol>
 </section>
 
 <section class="origins" id="origins">

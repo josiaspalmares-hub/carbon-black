@@ -111,13 +111,6 @@ $$('[data-tilt]').forEach(c=>{
   c.addEventListener('pointerleave',()=>c.style.transform='');
 });
 
-/* ---------- Vista previa del menú ---------- */
-const prev=$('#preview'),pv=prev.querySelector('video');let px=0,py=0;
-$$('.mrow').forEach(r=>{
-  r.addEventListener('pointerenter',()=>{if(!r.dataset.vid)return;if(pv.getAttribute('src')!==r.dataset.vid){pv.src=r.dataset.vid}pv.play().catch(()=>{});prev.classList.add('on')});
-  r.addEventListener('pointerleave',()=>prev.classList.remove('on'));
-});
-
 /* ---------- Pedido ---------- */
 let count=0;const cnt=$('#count'),toast=$('#toast');let tt;
 function addToCart(name){count++;cnt.textContent=count;cnt.classList.add('pop');setTimeout(()=>cnt.classList.remove('pop'),300);
@@ -138,7 +131,7 @@ function abrirFicha(f){fichaFila=f;
   $('#fdesc').textContent=f.dataset.desc;
   // ocultar datos que no aplican (—)
   [['#fpeso','peso'],['#fterm','term'],['#fmar','mar']].forEach(([id,k])=>{const v=f.dataset[k];$(id).textContent=v;$(id).parentElement.hidden=v==='—'});
-  $('#fprecio').textContent=f.querySelector('.p').textContent;prev.classList.remove('on');ficha.showModal()}
+  $('#fprecio').textContent=f.querySelector('.p').textContent;ficha.showModal()}
 filas.forEach(f=>{
   f.addEventListener('click',e=>{if(!e.target.closest('[data-add]'))abrirFicha(f)});
   f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();abrirFicha(f)}});
@@ -199,7 +192,6 @@ function loop(t){
     ringCur.style.transform=`translate3d(${rx}px,${ry}px,0)`;clab.style.transform=`translate(calc(${rx}px - 50%),calc(${ry}px - 50%))`;
   }
   dot.style.transform=`translate3d(${cx}px,${cy}px,0)`;
-  if(prev.classList.contains('on')){px=lerp(px,cx,.12);py=lerp(py,cy,.12);prev.style.left=px+'px';prev.style.top=py+'px'}
   // Scroll: solo si cambió
   if(y!==yAntes||sucio){onScroll();yAntes=y;sucio=false}
   requestAnimationFrame(loop);
