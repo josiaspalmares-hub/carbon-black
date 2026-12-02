@@ -126,7 +126,7 @@ h2 em,h1 em{font-style:italic;text-transform:none;color:var(--ember)}
 .marq{background:var(--ink);color:var(--cream);overflow:hidden;padding:22px 0;white-space:nowrap;position:relative;z-index:5}
 .marq .tr{display:inline-flex;will-change:transform}
 .marq span{font-family:Fraunces;font-size:clamp(40px,6vw,92px);text-transform:uppercase;padding:0 .35em;display:inline-flex;align-items:center;gap:.35em}
-.marq span em{font-style:italic;text-transform:none;color:var(--caramel)}
+.marq span em{font-style:italic;text-transform:none;color:#e4777d}
 .marq svg{width:.6em;height:.6em}
 
 /* Cifras */
@@ -245,16 +245,16 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.3)}
 
 /* reservas, horario, mapa y reseñas */
 .reservas{padding:14vh 4vw 10vh;background:var(--ink);color:var(--cream);overflow:hidden}
-.reservas .kicker{color:var(--caramel)}
+.reservas .kicker{color:#e4777d}
 .reservas h2{font-size:clamp(48px,6.4vw,104px);line-height:.95;margin:14px 0 60px}
-.reservas h2 em{color:var(--caramel)}
+.reservas h2 em{color:#e4777d}
 .rgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:5vw;align-items:start}
 .rform{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .rform label,.rpers{display:grid;gap:10px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#cdbba8}
 .rform label small{letter-spacing:0;text-transform:none}
 .rform input,.rform select{font:inherit;font-size:16px;letter-spacing:0;text-transform:none;color:var(--cream);background:transparent;border:0;border-bottom:1px solid #ece4d655;padding:10px 0;border-radius:0;color-scheme:dark}
 .rform select option{color:#1d1815}
-.rform input:focus,.rform select:focus{outline:none;border-bottom-color:var(--caramel)}
+.rform input:focus,.rform select:focus{outline:none;border-bottom-color:#e4777d}
 .stepper{display:flex;align-items:center;gap:18px}
 .stepper button{width:44px;height:44px;border-radius:50%;border:1px solid #ece4d666;color:var(--cream);font-size:20px}
 .stepper button:hover{background:var(--cream);color:var(--ink)}
@@ -272,7 +272,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.3)}
 .horario{display:grid;gap:10px;border-top:1px solid #ece4d633;padding-top:18px}
 .horario div{display:flex;justify-content:space-between;gap:16px;font-size:14px}
 .horario dt{color:#cdbba8}
-.horario div.hoy dt,.horario div.hoy dd{color:var(--caramel);font-weight:600}
+.horario div.hoy dt,.horario div.hoy dd{color:#e4777d;font-weight:600}
 .mapa{width:100%;height:240px;border:0;border-radius:16px;filter:grayscale(1) invert(.92) contrast(.9) sepia(.25)}
 .rdir{font-size:13px;color:#cdbba8}
 .resenas{margin:12vh -4vw 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
@@ -280,7 +280,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.3)}
 .resenas:hover .rtrack{animation-play-state:paused}
 @keyframes deslizar{to{transform:translateX(-50%)}}
 .resena{width:360px;background:#2e2520;border-radius:18px;padding:26px;display:grid;gap:14px}
-.resena .est{color:var(--caramel);letter-spacing:.2em}
+.resena .est{color:#e4777d;letter-spacing:.2em}
 .resena blockquote{font-family:Fraunces;font-size:21px;line-height:1.35}
 .resena figcaption{font-size:13px;color:#cdbba8}
 @media(max-width:860px){.rgrid{grid-template-columns:1fr}.rform{grid-template-columns:1fr}.resena{width:280px}}
@@ -325,11 +325,11 @@ footer{background:linear-gradient(#151312f0,#151312e6),url(img/footer-brasas.jpg
 .news input{flex:1;background:none;border:0;outline:0;color:var(--cream);font:inherit;font-size:18px;padding:14px 0;cursor:none}
 .news input::placeholder{color:#a8978a}
 .news button{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
-.news.ok{border-color:var(--caramel)}
+.news.ok{border-color:#e4777d}
 .flogo{padding:0 4vw 28px;font-size:28px}.flogo .logo{font-size:28px}
 .giant{font-family:Fraunces;font-size:clamp(56px,11vw,200px);line-height:.8;text-transform:uppercase;white-space:nowrap;display:flex;justify-content:space-between}
 .giant span{display:inline-block;transition:transform .6s cubic-bezier(.2,.8,.2,1),color .4s}
-.giant span:hover{transform:translateY(-12%) rotate(-4deg);color:var(--caramel)}
+.giant span:hover{transform:translateY(-12%) rotate(-4deg);color:#e4777d}
 .fbot{display:flex;justify-content:space-between;margin-top:5vh;font-size:12px;color:#a8978a}
 
 .progress{position:fixed;right:22px;bottom:22px;z-index:65;width:48px;height:48px;border-radius:50%;background:var(--ink);display:grid;place-items:center;color:var(--cream);font-size:10px}
@@ -407,11 +407,11 @@ footer{background:linear-gradient(#151312f0,#151312e6),url(img/footer-brasas.jpg
   <p class="glead">Cada corte empieza en nuestra cámara de maduración. El equipo lo elige, lo sala y lo cuida en la brasa hasta que está en su punto.</p>
   <a class="btn" href="#origins" data-mag><span>Conoce los cortes</span></a></div>
   <figure class="gimg g1" data-par="-.18"><img src="img/humo.jpg" alt=""><figcaption>Fuego lento · 40 min</figcaption></figure>
-  <figure class="gimg g2" data-par=".12"><img src="img/parrillero.jpg" alt=""><figcaption>Nuestro parrillero, Andrés</figcaption></figure>
+  <figure class="gimg g2" data-par=".12"><img src="img/parrillero.jpg" alt=""><figcaption>Nuestro parrillero, Gonzalo</figcaption></figure>
   <figure class="gimg g3" data-par="-.3"><img src="img/corte-chimichurri.jpg" alt=""><figcaption>Chimichurri de la casa</figcaption></figure>
   <figure class="gimg g4" data-par=".05"><img src="img/lena.jpg" alt="" loading="lazy"><figcaption>Brasa de leña</figcaption></figure>
   <figure class="gimg g5" data-par="-.05"><img src="img/parrilla-llena.jpg" alt="" loading="lazy"><figcaption>La parrilla, llena</figcaption></figure>
-  <ol class="gproc"><li><b>01</b><div><h4>Maduramos</h4><p>21 días en cámara para que la carne gane sabor y ternura.</p></div></li><li><b>02</b><div><h4>Salamos y encendemos</h4><p>Sal gruesa, leña y paciencia. El fuego lo decide Andrés, no un temporizador.</p></div></li><li><b>03</b><div><h4>Reposamos y servimos</h4><p>Unos minutos fuera de la brasa para que los jugos se queden en el corte.</p></div></li></ol>
+  <ol class="gproc"><li><b>01</b><div><h4>Maduramos</h4><p>21 días en cámara para que la carne gane sabor y ternura.</p></div></li><li><b>02</b><div><h4>Salamos y encendemos</h4><p>Sal gruesa, leña y paciencia. El fuego lo decide Gonzalo, no un temporizador.</p></div></li><li><b>03</b><div><h4>Reposamos y servimos</h4><p>Unos minutos fuera de la brasa para que los jugos se queden en el corte.</p></div></li></ol>
 </section>
 
 <section class="origins" id="origins">

@@ -230,7 +230,7 @@ requestAnimationFrame(loop);
     const dia=new Date(fecha.value+'T12:00').toLocaleDateString('es-VE',{weekday:'long',day:'numeric',month:'long'});
     const msj=`Hola, Carbon Black 🔥 Quiero reservar una mesa para ${personas} ${personas===1?'persona':'personas'} el ${dia} a las ${hora.value}. A nombre de ${n}.`+(oca.value?` Es por: ${oca.value}.`:'');
     // Concepto: sin número fijo, WhatsApp pide elegir el chat
-    window.open('https://wa.me/?text='+encodeURIComponent(msj),'_blank','noopener');
+    window.open('https://wa.me/584223243034?text='+encodeURIComponent('[Demo Carbon Black] '+msj),'_blank','noopener');
   });
   // horario: dom 12–21, mar–jue 17–23, vie–sáb 17–24, lun cerrado
   const turnos={0:[12,21],2:[17,23],3:[17,23],4:[17,23],5:[17,24],6:[17,24]};
